@@ -1,5 +1,4 @@
-# ism2411-Capstone-Project-Shipping-Analysis
-# William Baker
+# ism2411-Capstone-Project-Shipping-Analysis-William Baker
 
 # Video Overview: 
 
