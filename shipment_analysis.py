@@ -105,8 +105,8 @@ print("\nClean shape:", df.shape)
     print(df.isnull().sum())
 
 # ── 3. DERIVED COLUMNS ────────────────────────────────────────
-
-
+# Subtracts the promised delivery time from the actual delivery time
+df["delivery_delay_days"] = (df["actual_days"] - df["promised_days"]).clip(lower=0)
 
 
 
