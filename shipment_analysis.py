@@ -96,7 +96,7 @@ df = df[(df["units"] >= 0) & (df["order_value"] >= 0)
             & (df["freight_cost"] >= 0) & (df["promised_days"] >= 0)
             & (df["actual_days"] >= 0)]
 
-# Removes duplicate rows
+# Removes duplicate rows from every column
 df = df.drop_duplicates()
 
 
