@@ -157,11 +157,11 @@ print(carrier_perf[["carrier", "shipments", "on_time_pct"]].to_string( # Selects
 ))
 
 # Creates a horizontal bar chart from carrier_perf
-ax = sns.barplot(
-    data=carrier_perf,
-    x="on_time_pct",
-    y="carrier",
-    color="#3977a8"
+ax = sns.barplot( # Calls Seaborn’s bar-chart function
+    data=carrier_perf, # Tells it to use the carrier_perf DataFrame, which contains one row per carrier and its calculated on-time percentage
+    x="on_time_pct", # Uses each carrier’s on-time percentage to determine the bar’s length
+    y="carrier", # Places carrier names along the vertical axis, with one bar per carrier
+    color="#3977a8" # Sets the bars to a blue shade
 )
 
 # Sets the chart title, the horizontal-axis label, and the vertical-axis label
@@ -187,8 +187,36 @@ best = carrier_perf.iloc[0]
     print(f"Finding: {best['carrier']} has the highest on-time rate at {best['on_time_pct']:.1f}% ({int(best['shipments'])} shipments).")
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
-# [State your question]
-# [Analysis + chart]
+# Which warehouses have the longest average delivery delay?
+
+warehouse_delay = (df.groupby("warehouse", as_index=False) # Groups the rows by warehouse. as_index=False keeps warehouse as a regular column in the result
+                   .agg(avg_delay_days=("delivery_delay_days", "mean"), # Calculates two values for each warehouse and creates an avg_delay_days column by averaging each warehouse’s delivery_delay_days
+                        shipments=("shipment_id", "count")) # Creates a shipments column by counting the shipment IDs for that warehouse
+                   .sort_values("avg_delay_days", ascending=False)) # Sorts the warehouses from the greatest average delay to the least
+
+print("\nQ2 — Average delay by warehouse:") # Header for the table
+print(warehouse_delay.to_string( # Converts the DataFrame into text for printing
+    index=False, # hides pandas’ default row numbers
+    formatters={"avg_delay_days": "{:.2f}".format} # displays average delays with two digits after the decimal point
+))
+
+ax = sns.barplot( 
+    data=warehouse_delay, # Tells seaborn which table to plot
+    x="avg_delay_days", # Sets each bar’s length to the warehouse’s average delay
+    y="warehouse", # Gives each warehouse its own row
+    color="#d17a36" # Colors the bars orange
+)
+
+ax.set( # Is the chart’s axes object, saved earlier, and changes properties of that chart
+    title="Average Delivery Delay by Warehouse", # Sets the text shown above the chart
+    xlabel="Average days late (early/on-time = 0)", # Labels the horizontal axis, which shows the average number of days late
+    ylabel="Warehouse" # Labels the vertical axis, which lists the warehouses
+)
+
+#
+plt.tight_layout()
+
+
 
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 # [State your question]
