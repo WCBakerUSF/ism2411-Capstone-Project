@@ -1,4 +1,4 @@
-# ISM2411 Capstone — Shipment Analysis - William Baker
+# ISM2411 Capstone: Shipment Analysis - William Baker
 
 # Video Overview: 
 
