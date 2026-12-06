@@ -9,7 +9,7 @@
  # 3. Which product categories have the highest freight cost as a share of order value?
 
 # AI Disclosure: AI was utilized to help create the structure for this script and to
-# identify certain functions of python 
+# identify certain functions of python and to also help debug
 
 
 #  ────────────────────────────────────────────────────────────────────
@@ -95,9 +95,9 @@ df["carrier"] = df["carrier"].replace({
 # removes rows without an ID or date, then converts dates to a proper date type
 if "shipment_id" not in df or "ship_date" not in df:
         raise ValueError("Input must include Shipment ID and Ship Date columns.")
-    df = df.dropna(subset=["shipment_id", "ship_date"]) # Removes rows where the shipment ID or ship date is missing
-    df["ship_date"] = pd.to_datetime(df["ship_date"], errors="coerce") # Converts the ship-date column from text into date values and turns values that aren’t valid dates into missing values
-    df = df.dropna(subset=["ship_date"]) # Removes those invalid dates
+df = df.dropna(subset=["shipment_id", "ship_date"]) # Removes rows where the shipment ID or ship date is missing
+df["ship_date"] = pd.to_datetime(df["ship_date"], errors="coerce") # Converts the ship-date column from text into date values and turns values that aren’t valid dates into missing values
+df = df.dropna(subset=["ship_date"]) # Removes those invalid dates
 
 # Checks that both financial columns exist, then calls the helper function to remove dollar signs and commas, while also converting to numbers
     for column in ("order_value", "freight_cost"): # Processes order_value and freight_cost one at a time
