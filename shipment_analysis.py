@@ -213,10 +213,24 @@ ax.set( # Is the chart’s axes object, saved earlier, and changes properties of
     ylabel="Warehouse" # Labels the vertical axis, which lists the warehouses
 )
 
-#
+# Adjusts spacing so the chart title and labels are less likely to overlap or be cut off
 plt.tight_layout()
 
+# Saves the chart as a PNG file in the charts folder, with dpi=160 being the image resolution
+plt.savefig(CHART_DIR / "q2_delay_by_warehouse.png", dpi=160)
 
+# Displays the chart
+plt.show()
+
+# .iloc[0] selects the first row—the warehouse with the longest average delay, with that row being stored in slowest
+slowest = warehouse_delay.iloc[0]
+
+# Prints the results as an output
+print(
+    f"Finding: {slowest['warehouse']} has the longest average delay at " # Inserts the warehouse name
+    f"{slowest['avg_delay_days']:.2f} days " # Inserts its average delay, rounded to two decimal places
+    f"({int(slowest['shipments'])} shipments)." # Inserts its shipment count as a whole number
+)
 
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 # [State your question]
