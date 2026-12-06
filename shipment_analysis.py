@@ -87,7 +87,7 @@ analysis_fields = ["warehouse", "carrier", "product_category", "units",
                        "order_value", "freight_cost", "promised_days", "actual_days"]
     df = df.dropna(subset=analysis_fields)
 
-
+# Negative units, costs, or delivery durations are excluded because they don’t make sense for the questions
 df = df[(df["units"] >= 0) & (df["order_value"] >= 0)
             & (df["freight_cost"] >= 0) & (df["promised_days"] >= 0)
             & (df["actual_days"] >= 0)]
