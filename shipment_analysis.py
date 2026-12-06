@@ -74,7 +74,7 @@ print(df.describe())
 # The columns in the dataset need to be standardized 
 
 # Lowercase/underscore column names make field references consistent
-    df.columns = (
+df.columns = (
         df.columns.astype(str).str.strip().str.lower()
         .str.replace(r"[^a-z0-9]+", "_", regex=True).str.strip("_")
     )
@@ -86,7 +86,7 @@ for column in df.select_dtypes(include=["object", "string"]).columns:
         df[column] = df[column].replace("", pd.NA)
  
 # Correct spelling errors in 'carrier'
- if "carrier" in df:
+if "carrier" in df:
         df["carrier"] = df["carrier"].replace({"costal express": "coastal express"})
   
 # Stops with an error if the expected shipment ID or ship date column is missing
@@ -99,7 +99,7 @@ df["ship_date"] = pd.to_datetime(df["ship_date"], errors="coerce") # Converts th
 df = df.dropna(subset=["ship_date"]) # Removes those invalid dates
 
 # Checks that both financial columns exist, then calls the helper function to remove dollar signs and commas, while also converting to numbers
-    for column in ("order_value", "freight_cost"): # Processes order_value and freight_cost one at a time
+for column in ("order_value", "freight_cost"): # Processes order_value and freight_cost one at a time
         if column not in df: # Checks whether the current column exists 
             raise ValueError(f"Input is missing required column: {column}") # If it doesn’t, the script stops and names the missing column
         df[column] = money_to_numeric(df[column]) # Removes currency formatting and converts the values into numbers
@@ -107,7 +107,7 @@ df = df.dropna(subset=["ship_date"]) # Removes those invalid dates
 # Units and delivery-day fields are converted to numeric values, invalid text becomes missing 
 # and the script checks that each expected column exists and stops with a useful error if one is absent
 required_numeric = ["units", "promised_days", "actual_days"] # A list of the numeric columns needed for the analysis
-    for column in required_numeric: # Processes units, promised days, and actual days one at a time
+for column in required_numeric: # Processes units, promised days, and actual days one at a time
         if column not in df: # Checks whether the current column exists
             raise ValueError(f"Input is missing required column: {column}") # If it doesn’t, the script stops and names the missing column 
         df[column] = pd.to_numeric(df[column], errors="coerce") # Converts its values to numbers and makes invalid values missing, so they can be removed
@@ -115,7 +115,7 @@ required_numeric = ["units", "promised_days", "actual_days"] # A list of the num
 # Drops incomplete rows that contain missing data in any of these categories
 analysis_fields = ["warehouse", "carrier", "product_category", "units",
                        "order_value", "freight_cost", "promised_days", "actual_days"] # List of fields needed for the questions
-    df = df.dropna(subset=analysis_fields) # Drops the incomplete rows
+df = df.dropna(subset=analysis_fields) # Drops the incomplete rows
 
 # Negative units, costs, or delivery durations are excluded because they don’t make sense for the questions
 df = df[(df["units"] >= 0) & (df["order_value"] >= 0) # Keeps only rows where every listed measurement is zero or greater
@@ -127,8 +127,8 @@ df = df.drop_duplicates()
 
 # Keeps a record of any shipments that are repeated, this is to avoid double-counting
 print("\nClean shape:", df.shape) # Reports the number of rows and columns remaining
-    print("\nMissing values after cleaning:")  
-    print(df.isnull().sum()) # Counts missing values in each column after cleaning
+print("\nMissing values after cleaning:")  
+print(df.isnull().sum()) # Counts missing values in each column after cleaning
 
 # ── 3. DERIVED COLUMNS ────────────────────────────────────────
 # Subtracts the promised delivery time from the actual delivery time
@@ -149,18 +149,18 @@ df["month"] = df["ship_date"].dt.month
 # with quarter 1 as January–March, quarter 2 as April–June, quarter 3 as July–September, and quarter 4 as October–December
 df["quarter"] = df["ship_date"].dt.quarter
 
- # ── 4. DESCRIPTIVE SUMMARY ───────────────────────────────────
-    print("\nDescriptive stats (clean):")
+# ── 4. DESCRIPTIVE SUMMARY ───────────────────────────────────
+print("\nDescriptive stats (clean):")
 # Calculates summary statistics for the DataFrame, and also summarizes text and other column types
-    print(df.describe(include="all").to_string())
+print(df.describe(include="all").to_string())
 
 print("\nShipment count by warehouse:")
 # groupby("warehouse") organizes the rows by warehouse, .size() counts the shipments in each group, and sort_values(ascending=False) lists the busiest warehouses first
-    print(df.groupby("warehouse").size().sort_values(ascending=False))
+print(df.groupby("warehouse").size().sort_values(ascending=False))
 
 print("\nOrder value by product category:")
 # Groups shipments by product category, adds up their order values, and sorts the categories from highest total to lowest
-    print(df.groupby("product_category")["order_value"].sum().sort_values(ascending=False))
+print(df.groupby("product_category")["order_value"].sum().sort_values(ascending=False))
 
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
@@ -210,7 +210,7 @@ plt.show()
 best = carrier_perf.iloc[0]
 
 # Finding: identify the leading carrier and its on-time rate from the cleaned shipments.
-    print(f"Finding: {best['carrier']} has the highest on-time rate at {best['on_time_pct']:.1f}% ({int(best['shipments'])} shipments).")
+print(f"Finding: {best['carrier']} has the highest on-time rate at {best['on_time_pct']:.1f}% ({int(best['shipments'])} shipments).")
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
 # Which warehouses have the longest average delivery delay?
@@ -316,10 +316,10 @@ print(
 )
 
 # ── 8. SAVE CLEAN DATA ────────────────────────────────────────
- clean_file = OUTPUT_DIR / "clean_data.csv"
-    df.to_csv(clean_file, index=False)
-    print(f"\nCapstone complete. Clean data saved to {clean_file}")
-    print(f"Charts saved in {CHART_DIR}")
+clean_file = OUTPUT_DIR / "clean_data.csv"
+df.to_csv(clean_file, index=False)
+print(f"\nCapstone complete. Clean data saved to {clean_file}")
+print(f"Charts saved in {CHART_DIR}")
 
 
 
