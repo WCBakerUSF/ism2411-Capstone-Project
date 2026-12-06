@@ -4,9 +4,9 @@
 # Date:   12/6/2026
 
 # Business Questions:
- # 1. [Your question 1]
- # 2. [Your question 2]
- # 3. [Your question 3]
+ # 1. Which carriers have the highest on-time delivery rate?
+ # 2. Which warehouses have the longest average delivery delay?
+ # 3. Which product categories have the highest freight cost as a share of order value?
 
 # AI Disclosure: [What, if anything, you used AI for]
 
