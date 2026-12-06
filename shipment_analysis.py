@@ -225,7 +225,7 @@ plt.show()
 # .iloc[0] selects the first row—the warehouse with the longest average delay, with that row being stored in slowest
 slowest = warehouse_delay.iloc[0]
 
-# Prints the results as an output
+# Finding: report the warehouse with the greatest average number of days late.
 print(
     f"Finding: {slowest['warehouse']} has the longest average delay at " # Inserts the warehouse name
     f"{slowest['avg_delay_days']:.2f} days " # Inserts its average delay, rounded to two decimal places
@@ -233,8 +233,61 @@ print(
 )
 
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
-# [State your question]
-# [Analysis + chart]
+# Which categories incur the highest freight cost relative to order value?
+
+category_cost = (df.groupby("product_category", as_index=False) # Groups shipments by product category and keeps the category as a regular column
+                 .agg(order_value=("order_value", "sum"), # Calculates three values for each category and totals the order values in the category
+                      freight_cost=("freight_cost", "sum"), # Totals the freight costs in the category
+                      shipments=("shipment_id", "count"))) # Counts the shipments in the category
+
+category_cost["freight_pct"] = category_cost["freight_cost"].div( # Selects each category’s total freight cost and divides total freight cost by total order value
+    category_cost["order_value"].where(category_cost["order_value"] != 0) # Keeps the order value when it is not zero. When it is zero, pandas replaces it with a missing value so the script does not divide by zero
+) * 100 # Converts the ratio to a percentage
+
+# Sorts the categories from the highest freight percentage to the lowest
+category_cost = category_cost.sort_values("freight_pct", ascending=False)
+
+print("\nQ3 — Freight cost as share of order value by category:") # Header for results
+print(
+    category_cost[
+        ["product_category", "shipments", "order_value", "freight_cost", "freight_pct"] # Selects which columns to show and in what order
+    ].to_string( # converts the selected data into printable text
+        index=False, # Hides pandas’ default row numbers
+        formatters={"freight_pct": "{:.2f}%".format} # Displays the percentage with two decimal places and a percent sign
+    )
+)
+
+# Creating the chart
+ax = sns.barplot( 
+    data=category_cost, # Supplies the results table
+    x="freight_pct", # Makes bar length represent freight cost as a percentage of order value
+    y="product_category", # Gives each category its own row
+    color="#548b62" # Colors the bars green
+)
+
+ax.set(
+    title="Freight Cost as a Share of Order Value", # Sets the chart title
+    xlabel="Freight cost / order value (%)", # x-axis label: describes the percentage
+    ylabel="Product category" # y-axis labels: names the percentage
+)
+
+# Adjusts the chart spacing so text is less likely to overlap or be clipped
+plt.tight_layout()
+
+# Saves the chart as a PNG file in the charts folder, at a resolution of 160
+plt.savefig(CHART_DIR / "q3_freight_share_by_category.png", dpi=160)
+
+# Displays the chart
+plt.show()
+
+# Removes rows where the freight percentage could not be calculated and selects the first remaining row
+most_costly = category_cost.dropna(subset=["freight_pct"]).iloc[0]
+
+# Finding: identify the category with the greatest freight-to-order-value ratio
+print(
+    f"Finding: {most_costly['product_category']} has the highest freight share " # Inserts the category name
+    f"at {most_costly['freight_pct']:.2f}% of order value." # Inserts its freight percentage, rounded to two decimal places
+)
 
 # ── 8. SAVE CLEAN DATA ────────────────────────────────────────
  clean_file = OUTPUT_DIR / "clean_data.csv"
