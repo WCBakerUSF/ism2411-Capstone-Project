@@ -4,6 +4,20 @@
 # Video Overview: 
 
 
+# Repo Map
+.
+├── README.md
+├── requirements.txt
+├── capstone_williambaker.py
+├── data/
+│   ├── capstone_shipments.csv   # Raw data
+│   └── clean_data.csv           # Generated after analysis
+├── charts/                      # Generated charts for questions
+└── output/
+    └── pdf/
+        └── capstone_analysis_report.pdf
+
+
 ## Business questions
 
 1. Which carriers have the highest on-time delivery rate?
