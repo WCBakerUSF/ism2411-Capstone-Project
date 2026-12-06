@@ -116,6 +116,9 @@ df["freight_pct_order_value"] = (
         df["freight_cost"].div(df["order_value"].where(df["order_value"] != 0)) * 100
     )
 
+# Creates a number from 1 to 12 based on the shipment date (January being 1, February being 2, etc) 
+df["month"] = df["ship_date"].dt.month
+
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 # [State your question in a comment]
