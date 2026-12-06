@@ -8,7 +8,8 @@
  # 2. Which warehouses have the longest average delivery delay?
  # 3. Which product categories have the highest freight cost as a share of order value?
 
-# AI Disclosure: [What, if anything, you used AI for]
+# AI Disclosure: AI was utilized to help create a the structure for this script and to
+# identify certain functions of python 
 
 
 #  ────────────────────────────────────────────────────────────────────
