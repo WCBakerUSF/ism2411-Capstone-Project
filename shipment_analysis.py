@@ -140,11 +140,10 @@ print("\nOrder value by product category:")
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 # Which carriers have the highest on-time delivery rate?
 
-# 
-carrier_perf = (df.groupby("carrier", as_index=False)
-                .agg(shipments=("shipment_id", "count"),
-                     on_time_rate=("is_on_time", "mean"))
-                .sort_values("on_time_rate", ascending=False))
+carrier_perf = (df.groupby("carrier", as_index=False) # The carrier column identifies the group for each shipment and as_index=False keeps carrier as a regular column in the result, rather than making it the row index
+                .agg(shipments=("shipment_id", "count"), # Creates a column named shipments by counting the shipment IDs in each group
+                     on_time_rate=("is_on_time", "mean")) # Creates a column named on_time_rate by averaging the is_on_time values for that carrier
+                .sort_values("on_time_rate", ascending=False)) # Puts the highest on-time rate first
 
 # creates a new column named on_time_pct and multiplies each rate by 100 so that its easier to read
 carrier_perf["on_time_pct"] = carrier_perf["on_time_rate"] * 100
@@ -152,7 +151,11 @@ carrier_perf["on_time_pct"] = carrier_perf["on_time_rate"] * 100
 # Prints the heading (\n adds a blank line before it)
 print("\nQ1 — On-time rate by carrier:")
 
-
+# 
+print(carrier_perf[["carrier", "shipments", "on_time_pct"]].to_string(
+    index=False,
+    formatters={"on_time_pct": "{:.1f}%".format}
+))
 
 # Creates a horizontal bar chart from carrier_perf
 ax = sns.barplot(
