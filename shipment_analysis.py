@@ -92,17 +92,17 @@ analysis_fields = ["warehouse", "carrier", "product_category", "units",
     df = df.dropna(subset=analysis_fields) # Drops the incomplete rows
 
 # Negative units, costs, or delivery durations are excluded because they don’t make sense for the questions
-df = df[(df["units"] >= 0) & (df["order_value"] >= 0)
-            & (df["freight_cost"] >= 0) & (df["promised_days"] >= 0)
-            & (df["actual_days"] >= 0)]
+df = df[(df["units"] >= 0) & (df["order_value"] >= 0) # Keeps only rows where every listed measurement is zero or greater
+            & (df["freight_cost"] >= 0) & (df["promised_days"] >= 0) # Negative units, order values, freight costs, or delivery durations are removed as they don't belong in this analysis
+            & (df["actual_days"] >= 0)] # Zero values though, are allowed
 
 # Removes duplicate rows from every column
 df = df.drop_duplicates()
 
 # Keeps a record of any shipments that are repeated, this is to avoid double-counting
-print("\nClean shape:", df.shape)
-    print("\nMissing values after cleaning:")
-    print(df.isnull().sum())
+print("\nClean shape:", df.shape) # Reports the number of rows and columns remaining
+    print("\nMissing values after cleaning:")  
+    print(df.isnull().sum()) # Counts missing values in each column after cleaning
 
 # ── 3. DERIVED COLUMNS ────────────────────────────────────────
 # Subtracts the promised delivery time from the actual delivery time
