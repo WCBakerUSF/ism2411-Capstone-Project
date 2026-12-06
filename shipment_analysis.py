@@ -140,7 +140,13 @@ print("\nOrder value by product category:")
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 # Which carriers have the highest on-time delivery rate?
 # [Your analysis code here]
-# [Your chart code here — with title, axis labels, savefig, show]
+# Creates a horizontal bar chart from carrier_perf
+ax = sns.barplot(
+    data=carrier_perf,
+    x="on_time_pct",
+    y="carrier",
+    color="#3977a8"
+)
 # Finding: identify the leading carrier and its on-time rate from the cleaned shipments.
     print(f"Finding: {best['carrier']} has the highest on-time rate at {best['on_time_pct']:.1f}% ({int(best['shipments'])} shipments).")
 
