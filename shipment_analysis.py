@@ -83,6 +83,11 @@ required_numeric = ["units", "promised_days", "actual_days"]
         df[column] = pd.to_numeric(df[column], errors="coerce")
 
 
+analysis_fields = ["warehouse", "carrier", "product_category", "units",
+                       "order_value", "freight_cost", "promised_days", "actual_days"]
+    df = df.dropna(subset=analysis_fields)
+
+
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 # [State your question in a comment]
