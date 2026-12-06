@@ -88,6 +88,10 @@ analysis_fields = ["warehouse", "carrier", "product_category", "units",
     df = df.dropna(subset=analysis_fields)
 
 
+df = df[(df["units"] >= 0) & (df["order_value"] >= 0)
+            & (df["freight_cost"] >= 0) & (df["promised_days"] >= 0)
+            & (df["actual_days"] >= 0)]
+
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 # [State your question in a comment]
