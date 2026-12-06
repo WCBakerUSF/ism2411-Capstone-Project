@@ -104,6 +104,14 @@ print("\nClean shape:", df.shape)
     print("\nMissing values after cleaning:")
     print(df.isnull().sum())
 
+# ── 3. DERIVED COLUMNS ────────────────────────────────────────
+
+
+
+
+
+
+
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 # [State your question in a comment]
