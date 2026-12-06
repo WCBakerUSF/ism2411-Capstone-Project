@@ -29,9 +29,11 @@ print("Shape:", df.shape)
 print(df.head())
 
 # Summary of data types and missing values
+print("\nRaw column types and non-null counts:")
 df.info()
 
 # Check missing values for each column
+print("\nMissing values before cleaning:")
 print(df.isnull().sum())
 
 # Statistical summary
