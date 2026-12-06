@@ -119,6 +119,10 @@ df["freight_pct_order_value"] = (
 # Creates a number from 1 to 12 based on the shipment date (January being 1, February being 2, etc) 
 df["month"] = df["ship_date"].dt.month
 
+# Creates a number from 1 to 4 based on the shipment date
+# with quarter 1 as January–March, quarter 2 as April–June, quarter 3 as July–September, and quarter 4 as October–December
+df["quarter"] = df["ship_date"].dt.quarter
+
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 # [State your question in a comment]
