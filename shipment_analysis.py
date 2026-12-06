@@ -128,6 +128,12 @@ df["quarter"] = df["ship_date"].dt.quarter
 # calculates summary statistics for the DataFrame, and also summarizes text and other column types
     print(df.describe(include="all").to_string())
 
+print("\nShipment count by warehouse:")
+# groupby("warehouse") organizes the rows by warehouse, .size() counts the shipments in each group, and sort_values(ascending=False) lists the busiest warehouses first
+    print(df.groupby("warehouse").size().sort_values(ascending=False))
+
+
+
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 # [State your question in a comment]
 # [Your analysis code here]
