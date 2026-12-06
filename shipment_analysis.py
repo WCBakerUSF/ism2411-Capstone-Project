@@ -132,6 +132,9 @@ print("\nShipment count by warehouse:")
 # groupby("warehouse") organizes the rows by warehouse, .size() counts the shipments in each group, and sort_values(ascending=False) lists the busiest warehouses first
     print(df.groupby("warehouse").size().sort_values(ascending=False))
 
+print("\nOrder value by product category:")
+# Groups shipments by product category, adds up their order values, and sorts the categories from highest total to lowest
+    print(df.groupby("product_category")["order_value"].sum().sort_values(ascending=False))
 
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
