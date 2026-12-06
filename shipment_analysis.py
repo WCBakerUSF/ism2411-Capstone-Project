@@ -47,7 +47,7 @@ def main() -> None:
     sns.set_theme(style="whitegrid")
 
 
-# ── 1. LOAD ───────────────────────────────────────────────────
+    # ── 1. LOAD ───────────────────────────────────────────────────
     
     # Load raw data from the dataset
     df = pd.read_csv(DATA_FILE) 
