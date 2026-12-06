@@ -183,13 +183,11 @@ def main() -> None:
         formatters={"on_time_pct": "{:.1f}%".format} # Formats each percentage with one digit after the decimal point and adds a percent sign
     ))
     
-    # Creates a horizontal bar chart from carrier_perf
-    ax = sns.barplot( # Calls Seaborn’s bar-chart function
-        data=carrier_perf, # Tells it to use the carrier_perf DataFrame, which contains one row per carrier and its calculated on-time percentage
-        x="on_time_pct", # Uses each carrier’s on-time percentage to determine the bar’s length
-        y="carrier", # Places carrier names along the vertical axis, with one bar per carrier
-        color="#3977a8" # Sets the bars to a blue shade
-    )
+    # Create a new figure and axes so this chart stays separate from the others.
+    fig, ax = plt.subplots(figsize=(9, 5))
+ 
+    # Draw the carrier bars on these axes and keep the chart's blue color.
+    sns.barplot(data=carrier_perf, x="on_time_pct", y="carrier", color="#3977a8", ax=ax)
     
     # Sets the chart title, the horizontal-axis label, and the vertical-axis label
     ax.set(
@@ -206,6 +204,7 @@ def main() -> None:
     
     # Displays the chart
     plt.show()
+    plt.close(fig)
     
     # .iloc[0] selects its first row—the carrier with the highest rate, that row is stored in best
     best = carrier_perf.iloc[0]
@@ -227,12 +226,11 @@ def main() -> None:
         formatters={"avg_delay_days": "{:.2f}".format} # displays average delays with two digits after the decimal point
     ))
     
-    ax = sns.barplot( 
-        data=warehouse_delay, # Tells seaborn which table to plot
-        x="avg_delay_days", # Sets each bar’s length to the warehouse’s average delay
-        y="warehouse", # Gives each warehouse its own row
-        color="#d17a36" # Colors the bars orange
-    )
+    # Create a separate figure and axes for the warehouse chart.
+    fig, ax = plt.subplots(figsize=(9, 5))
+ 
+    # Plot average delay by warehouse using the existing orange color.
+    sns.barplot(data=warehouse_delay, x="avg_delay_days", y="warehouse", color="#d17a36", ax=ax)
     
     ax.set( # Is the chart’s axes object, saved earlier, and changes properties of that chart
         title="Average Delivery Delay by Warehouse", # Sets the text shown above the chart
@@ -248,6 +246,7 @@ def main() -> None:
     
     # Displays the chart
     plt.show()
+    plt.close(fig)
     
     # .iloc[0] selects the first row—the warehouse with the longest average delay, with that row being stored in slowest
     slowest = warehouse_delay.iloc[0]
@@ -285,12 +284,10 @@ def main() -> None:
     )
     
     # Creating the chart
-    ax = sns.barplot( 
-        data=category_cost, # Supplies the results table
-        x="freight_pct", # Makes bar length represent freight cost as a percentage of order value
-        y="product_category", # Gives each category its own row
-        color="#548b62" # Colors the bars green
-    )
+    fig, ax = plt.subplots(figsize=(9, 5))
+
+     # Plot freight share by category using the existing green color.
+    sns.barplot(data=category_cost, x="freight_pct", y="product_category", color="#548b62", ax=ax)
     
     ax.set(
         title="Freight Cost as a Share of Order Value", # Sets the chart title
@@ -306,7 +303,7 @@ def main() -> None:
     
     # Displays the chart
     plt.show()
-    
+    plt.close(fig)
     # Removes rows where the freight percentage could not be calculated and selects the first remaining row
     most_costly = category_cost.dropna(subset=["freight_pct"]).iloc[0]
     
