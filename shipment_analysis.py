@@ -139,7 +139,21 @@ print("\nOrder value by product category:")
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 # Which carriers have the highest on-time delivery rate?
-# [Your analysis code here]
+
+# 
+carrier_perf = (df.groupby("carrier", as_index=False)
+                .agg(shipments=("shipment_id", "count"),
+                     on_time_rate=("is_on_time", "mean"))
+                .sort_values("on_time_rate", ascending=False))
+
+# creates a new column named on_time_pct and multiplies each rate by 100 so that its easier to read
+carrier_perf["on_time_pct"] = carrier_perf["on_time_rate"] * 100
+
+# Prints the heading (\n adds a blank line before it)
+print("\nQ1 — On-time rate by carrier:")
+
+
+
 # Creates a horizontal bar chart from carrier_perf
 ax = sns.barplot(
     data=carrier_perf,
