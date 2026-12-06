@@ -74,7 +74,8 @@ if "shipment_id" not in df or "ship_date" not in df:
             raise ValueError(f"Input is missing required column: {column}")
         df[column] = money_to_numeric(df[column])
 
-
+# Units and delivery-day fields are converted to numeric values, invalid text becomes missing 
+# and the script checks that each expected column exists and stops with a useful error if one is absent
 required_numeric = ["units", "promised_days", "actual_days"]
     for column in required_numeric:
         if column not in df:
