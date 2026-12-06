@@ -13,8 +13,12 @@
 
 #  ────────────────────────────────────────────────────────────────────
 
-import pandas as pd
+from pathlib import Path
+import sys
 
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
 
 # ── 1. LOAD ───────────────────────────────────────────────────
 DATA_FILE = "data/capstone_shipments.csv"  
