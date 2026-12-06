@@ -21,6 +21,32 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 
+BASE_DIR = Path(__file__).resolve().parent
+DEFAULT_DATA_FILE = BASE_DIR / "data" / "capstone_shipments.csv"
+DATA_FILE = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else DEFAULT_DATA_FILE
+if not DATA_FILE.is_absolute():
+    DATA_FILE = (Path.cwd() / DATA_FILE).resolve()
+OUTPUT_DIR = BASE_DIR / "data"
+CHART_DIR = BASE_DIR / "charts" 
+
+
+def money_to_numeric(series: pd.Series) -> pd.Series:
+    """Remove currency formatting and parse values; bad values become missing."""
+    cleaned = series.astype("string").str.replace(r"[$,]", "", regex=True).str.strip()
+    return pd.to_numeric(cleaned, errors="coerce")
+ 
+
+def main() -> None:
+    if not DATA_FILE.exists():
+        raise FileNotFoundError(
+            f"Could not find input CSV: {DATA_FILE}\n"
+            "Pass its path as the first command-line argument."
+        )
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    CHART_DIR.mkdir(parents=True, exist_ok=True)
+    sns.set_theme(style="whitegrid")
+
+
 # ── 1. LOAD ───────────────────────────────────────────────────
 DATA_FILE = "data/capstone_shipments.csv"  
 
