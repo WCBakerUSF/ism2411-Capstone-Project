@@ -108,7 +108,8 @@ print("\nClean shape:", df.shape)
 # Subtracts the promised delivery time from the actual delivery time
 df["delivery_delay_days"] = (df["actual_days"] - df["promised_days"]).clip(lower=0)
 
-
+# Creates a True/False value for each shipment, where a shipment is considered on time if it arrived in the promised number of days or sooner
+df["is_on_time"] = df["actual_days"] <= df["promised_days"]
 
 
 
