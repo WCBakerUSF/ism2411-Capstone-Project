@@ -73,24 +73,22 @@ print(df.describe())
 # ── 2. DATA CLEANING ──────────────────────────────────────────────────
 # The columns in the dataset need to be standardized 
 
-# Change all column names to lowercase, with underscores, and no spaces
-df.columns = (
-    df.columns.str.strip()
-              .str.lower()
-              .str.replace(r"[^a-z0-9]+", "_", regex=True)
-              .str.strip("_")
-)
+# Lowercase/underscore column names make field references consistent
+    df.columns = (
+        df.columns.astype(str).str.strip().str.lower()
+        .str.replace(r"[^a-z0-9]+", "_", regex=True).str.strip("_")
+    )
 
-# For 'warehouse', 'carrier', 'product', remove spaces and ensure they're properly capitalized
-for col in ["warehouse", "carrier", "product_category"]:
-    df[col] = df[col].astype("string").str.strip()
-
-# Correct spelling errors in 'carriers'
-df["carrier"] = df["carrier"].replace({
-    "Costal Express": "Coastal Express",
-    "gulf  parcel": "Gulf Parcel",
-})
-
+# Standardize whitespace and capitalization in every text field
+for column in df.select_dtypes(include=["object", "string"]).columns:
+        df[column] = (df[column].astype("string").str.strip().str.lower()
+                      .str.replace(r"\s+", " ", regex=True))
+        df[column] = df[column].replace("", pd.NA)
+ 
+# Correct spelling errors in 'carrier'
+ if "carrier" in df:
+        df["carrier"] = df["carrier"].replace({"costal express": "coastal express"})
+  
 # Stops with an error if the expected shipment ID or ship date column is missing
 # removes rows without an ID or date, then converts dates to a proper date type
 if "shipment_id" not in df or "ship_date" not in df:
