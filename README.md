@@ -9,9 +9,9 @@
 ├── requirements.txt
 ├── capstone_williambaker.py
 ├── data/
-│   ├── capstone_shipments.csv   # Raw data
-│   └── clean_data.csv           # Generated after analysis
-├── charts/                      # Generated charts for questions
+│   ├── capstone_shipments.csv   
+│   └── clean_data.csv           
+├── charts/                      
 └── output/
     └── pdf/
         └── capstone_analysis_report.pdf
