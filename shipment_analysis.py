@@ -138,10 +138,11 @@ print("\nOrder value by product category:")
 
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
-# [State your question in a comment]
+# Which carriers have the highest on-time delivery rate?
 # [Your analysis code here]
 # [Your chart code here — with title, axis labels, savefig, show]
-# [Write a one-sentence finding in a comment]
+# Finding: identify the leading carrier and its on-time rate from the cleaned shipments.
+    print(f"Finding: {best['carrier']} has the highest on-time rate at {best['on_time_pct']:.1f}% ({int(best['shipments'])} shipments).")
 
 # ── 6. BUSINESS QUESTION 2 ────────────────────────────────────
 # [State your question]
