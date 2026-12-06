@@ -125,7 +125,7 @@ df["quarter"] = df["ship_date"].dt.quarter
 
  # ── 4. DESCRIPTIVE SUMMARY ───────────────────────────────────
     print("\nDescriptive stats (clean):")
-# calculates summary statistics for the DataFrame, and also summarizes text and other column types
+# Calculates summary statistics for the DataFrame, and also summarizes text and other column types
     print(df.describe(include="all").to_string())
 
 print("\nShipment count by warehouse:")
@@ -145,16 +145,15 @@ carrier_perf = (df.groupby("carrier", as_index=False) # The carrier column ident
                      on_time_rate=("is_on_time", "mean")) # Creates a column named on_time_rate by averaging the is_on_time values for that carrier
                 .sort_values("on_time_rate", ascending=False)) # Puts the highest on-time rate first
 
-# creates a new column named on_time_pct and multiplies each rate by 100 so that its easier to read
+# Creates a new column named on_time_pct and multiplies each rate by 100 so that its easier to read
 carrier_perf["on_time_pct"] = carrier_perf["on_time_rate"] * 100
 
 # Prints the heading (\n adds a blank line before it)
 print("\nQ1 — On-time rate by carrier:")
 
-# 
-print(carrier_perf[["carrier", "shipments", "on_time_pct"]].to_string(
-    index=False,
-    formatters={"on_time_pct": "{:.1f}%".format}
+print(carrier_perf[["carrier", "shipments", "on_time_pct"]].to_string( # Selects only those three columns, in that order and then turns the selected data into printable text
+    index=False, # Hides the default row numbers
+    formatters={"on_time_pct": "{:.1f}%".format} # Formats each percentage with one digit after the decimal point and adds a percent sign
 ))
 
 # Creates a horizontal bar chart from carrier_perf
