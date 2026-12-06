@@ -123,6 +123,10 @@ df["month"] = df["ship_date"].dt.month
 # with quarter 1 as January–March, quarter 2 as April–June, quarter 3 as July–September, and quarter 4 as October–December
 df["quarter"] = df["ship_date"].dt.quarter
 
+ # ── 4. DESCRIPTIVE SUMMARY ───────────────────────────────────
+    print("\nDescriptive stats (clean):")
+# calculates summary statistics for the DataFrame, and also summarizes text and other column types
+    print(df.describe(include="all").to_string())
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 # [State your question in a comment]
