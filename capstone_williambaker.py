@@ -67,7 +67,8 @@ if "shipment_id" not in df or "ship_date" not in df:
     df["ship_date"] = pd.to_datetime(df["ship_date"], errors="coerce")
     df = df.dropna(subset=["ship_date"])
 
-# Convert currency strings to numbers so cost/revenue calculations are valid.
+# Stops with an error if the expected shipment ID or ship date column is missing
+# removes rows without an ID or date, then converts dates to a proper date type
     for column in ("order_value", "freight_cost"):
         if column not in df:
             raise ValueError(f"Input is missing required column: {column}")
