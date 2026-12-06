@@ -93,6 +93,7 @@ for column in df.select_dtypes(include=["object", "string"]).columns:
 # removes rows without an ID or date, then converts dates to a proper date type
 if "shipment_id" not in df or "ship_date" not in df:
         raise ValueError("Input must include Shipment ID and Ship Date columns.")
+ 
 df = df.dropna(subset=["shipment_id", "ship_date"]) # Removes rows where the shipment ID or ship date is missing
 df["ship_date"] = pd.to_datetime(df["ship_date"], errors="coerce") # Converts the ship-date column from text into date values and turns values that aren’t valid dates into missing values
 df = df.dropna(subset=["ship_date"]) # Removes those invalid dates
