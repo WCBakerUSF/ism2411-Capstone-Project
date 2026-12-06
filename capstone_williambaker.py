@@ -75,6 +75,14 @@ if "shipment_id" not in df or "ship_date" not in df:
         df[column] = money_to_numeric(df[column])
 
 
+required_numeric = ["units", "promised_days", "actual_days"]
+    for column in required_numeric:
+        if column not in df:
+            raise ValueError(f"Input is missing required column: {column}")
+        df[column] = pd.to_numeric(df[column], errors="coerce")
+
+
+
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 # [State your question in a comment]
 # [Your analysis code here]
