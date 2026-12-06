@@ -48,7 +48,6 @@ def main() -> None:
 
 
 # ── 1. LOAD ───────────────────────────────────────────────────
-DATA_FILE = "data/capstone_shipments.csv"  
 
 # Load raw data from the dataset
 df = pd.read_csv(DATA_FILE) 
