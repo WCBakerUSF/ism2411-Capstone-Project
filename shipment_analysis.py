@@ -66,8 +66,6 @@ def main() -> None:
     print("\nMissing values before cleaning:")
     print(df.isnull().sum())
     
-    # Statistical summary
-    print(df.describe())
 
     # ── 2. DATA CLEANING ──────────────────────────────────────────────────
     # The columns in the dataset need to be standardized 
