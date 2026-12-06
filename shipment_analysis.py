@@ -155,7 +155,17 @@ ax.set(
     ylabel="Carrier"
 )
 
+# Adjusts spacing around the chart so labels and titles are less likely to overlap or be cut off
+plt.tight_layout()
 
+# Saves the chart as a PNG file inside the charts folder
+plt.savefig(CHART_DIR / "q1_on_time_by_carrier.png", dpi=160)
+
+# Displays the chart
+plt.show()
+
+# .iloc[0] selects its first row—the carrier with the highest rate, that row is stored in best
+best = carrier_perf.iloc[0]
 
 # Finding: identify the leading carrier and its on-time rate from the cleaned shipments.
     print(f"Finding: {best['carrier']} has the highest on-time rate at {best['on_time_pct']:.1f}% ({int(best['shipments'])} shipments).")
