@@ -60,15 +60,15 @@ df["carrier"] = df["carrier"].replace({
     "gulf  parcel": "Gulf Parcel",
 })
 
-# Shipment ID and ship date are needed to identify and time a shipment.
+# Stops with an error if the expected shipment ID or ship date column is missing
+# removes rows without an ID or date, then converts dates to a proper date type
 if "shipment_id" not in df or "ship_date" not in df:
         raise ValueError("Input must include Shipment ID and Ship Date columns.")
     df = df.dropna(subset=["shipment_id", "ship_date"])
     df["ship_date"] = pd.to_datetime(df["ship_date"], errors="coerce")
     df = df.dropna(subset=["ship_date"])
 
-# Stops with an error if the expected shipment ID or ship date column is missing
-# removes rows without an ID or date, then converts dates to a proper date type
+# Checks that both financial columns exist, then calls the helper function to remove dollar signs and commas, while also converting to numbers
     for column in ("order_value", "freight_cost"):
         if column not in df:
             raise ValueError(f"Input is missing required column: {column}")
