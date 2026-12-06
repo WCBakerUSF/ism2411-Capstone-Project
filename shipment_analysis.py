@@ -111,7 +111,10 @@ df["delivery_delay_days"] = (df["actual_days"] - df["promised_days"]).clip(lower
 # Creates a True/False value for each shipment, where a shipment is considered on time if it arrived in the promised number of days or sooner
 df["is_on_time"] = df["actual_days"] <= df["promised_days"]
 
-
+# Divides freight cost by order value and multiplies by 100
+df["freight_pct_order_value"] = (
+        df["freight_cost"].div(df["order_value"].where(df["order_value"] != 0)) * 100
+    )
 
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
