@@ -68,28 +68,28 @@ df["carrier"] = df["carrier"].replace({
 # removes rows without an ID or date, then converts dates to a proper date type
 if "shipment_id" not in df or "ship_date" not in df:
         raise ValueError("Input must include Shipment ID and Ship Date columns.")
-    df = df.dropna(subset=["shipment_id", "ship_date"])
-    df["ship_date"] = pd.to_datetime(df["ship_date"], errors="coerce")
-    df = df.dropna(subset=["ship_date"])
+    df = df.dropna(subset=["shipment_id", "ship_date"]) # Removes rows where the shipment ID or ship date is missing
+    df["ship_date"] = pd.to_datetime(df["ship_date"], errors="coerce") # Converts the ship-date column from text into date values and turns values that aren’t valid dates into missing values
+    df = df.dropna(subset=["ship_date"]) # Removes those invalid dates
 
 # Checks that both financial columns exist, then calls the helper function to remove dollar signs and commas, while also converting to numbers
-    for column in ("order_value", "freight_cost"):
-        if column not in df:
-            raise ValueError(f"Input is missing required column: {column}")
-        df[column] = money_to_numeric(df[column])
+    for column in ("order_value", "freight_cost"): # Processes order_value and freight_cost one at a time
+        if column not in df: # Checks whether the current column exists 
+            raise ValueError(f"Input is missing required column: {column}") # If it doesn’t, the script stops and names the missing column
+        df[column] = money_to_numeric(df[column]) # Removes currency formatting and converts the values into numbers
 
 # Units and delivery-day fields are converted to numeric values, invalid text becomes missing 
 # and the script checks that each expected column exists and stops with a useful error if one is absent
-required_numeric = ["units", "promised_days", "actual_days"]
-    for column in required_numeric:
-        if column not in df:
-            raise ValueError(f"Input is missing required column: {column}")
-        df[column] = pd.to_numeric(df[column], errors="coerce")
+required_numeric = ["units", "promised_days", "actual_days"] # A list of the numeric columns needed for the analysis
+    for column in required_numeric: # Processes units, promised days, and actual days one at a time
+        if column not in df: # Checks whether the current column exists
+            raise ValueError(f"Input is missing required column: {column}") # If it doesn’t, the script stops and names the missing column 
+        df[column] = pd.to_numeric(df[column], errors="coerce") # Converts its values to numbers and makes invalid values missing, so they can be removed
 
 # Drops incomplete rows that contain missing data in any of these categories
 analysis_fields = ["warehouse", "carrier", "product_category", "units",
-                       "order_value", "freight_cost", "promised_days", "actual_days"]
-    df = df.dropna(subset=analysis_fields)
+                       "order_value", "freight_cost", "promised_days", "actual_days"] # List of fields needed for the questions
+    df = df.dropna(subset=analysis_fields) # Drops the incomplete rows
 
 # Negative units, costs, or delivery durations are excluded because they don’t make sense for the questions
 df = df[(df["units"] >= 0) & (df["order_value"] >= 0)
