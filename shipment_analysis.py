@@ -99,6 +99,11 @@ df = df[(df["units"] >= 0) & (df["order_value"] >= 0)
 # Removes duplicate rows from every column
 df = df.drop_duplicates()
 
+# Keeps a record of any shipments that are repeated, this is to avoid double-counting
+print("\nClean shape:", df.shape)
+    print("\nMissing values after cleaning:")
+    print(df.isnull().sum())
+
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
 # [State your question in a comment]
