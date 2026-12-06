@@ -60,13 +60,18 @@ df["carrier"] = df["carrier"].replace({
     "gulf  parcel": "Gulf Parcel",
 })
 
+# Shipment ID and ship date are needed to identify and time a shipment.
+if "shipment_id" not in df or "ship_date" not in df:
+        raise ValueError("Input must include Shipment ID and Ship Date columns.")
+    df = df.dropna(subset=["shipment_id", "ship_date"])
+    df["ship_date"] = pd.to_datetime(df["ship_date"], errors="coerce")
+    df = df.dropna(subset=["ship_date"])
 
-
-
-
-
-
-
+# Convert currency strings to numbers so cost/revenue calculations are valid.
+    for column in ("order_value", "freight_cost"):
+        if column not in df:
+            raise ValueError(f"Input is missing required column: {column}")
+        df[column] = money_to_numeric(df[column])
 
 
 # ── 5. BUSINESS QUESTION 1 ────────────────────────────────────
