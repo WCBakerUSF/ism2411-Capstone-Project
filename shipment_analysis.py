@@ -147,6 +147,16 @@ ax = sns.barplot(
     y="carrier",
     color="#3977a8"
 )
+
+# Sets the chart title, the horizontal-axis label, and the vertical-axis label
+ax.set(
+    title="On-Time Delivery Rate by Carrier",
+    xlabel="On-time shipments (%)",
+    ylabel="Carrier"
+)
+
+
+
 # Finding: identify the leading carrier and its on-time rate from the cleaned shipments.
     print(f"Finding: {best['carrier']} has the highest on-time rate at {best['on_time_pct']:.1f}% ({int(best['shipments'])} shipments).")
 
