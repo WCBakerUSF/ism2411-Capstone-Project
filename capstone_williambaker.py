@@ -21,7 +21,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 
-#Establish the location of the DATA_FILE
+# Establish the location of the DATA_FILE
 BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_DATA_FILE = BASE_DIR / "data" / "capstone_shipments.csv"
 DATA_FILE = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else DEFAULT_DATA_FILE
