@@ -23,7 +23,7 @@
 2. Which warehouses have the longest average delivery delay?
 3. Which product categories have the highest freight cost as a share of order value?
 
-# Run the code
+# How to run
 
 1. From the repository root, use a Python3 environment.
 2. Install the dependencies from requirements.txt with `python -m pip install -r requirements.txt` (pandas, matplotlib, and seaborn).
