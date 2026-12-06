@@ -65,7 +65,9 @@ def main() -> None:
     # Check missing values for each column
     print("\nMissing values before cleaning:")
     print(df.isnull().sum())
-    
+
+    # Raw data overview
+    print(df.describe(include="all"))
 
     # ── 2. DATA CLEANING ──────────────────────────────────────────────────
     # The columns in the dataset need to be standardized 
