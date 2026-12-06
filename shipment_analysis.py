@@ -321,7 +321,8 @@ df.to_csv(clean_file, index=False)
 print(f"\nCapstone complete. Clean data saved to {clean_file}")
 print(f"Charts saved in {CHART_DIR}")
 
-
+if __name__ == "__main__":
+    main()
 
 
 
