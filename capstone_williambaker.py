@@ -183,10 +183,10 @@ def main() -> None:
         formatters={"on_time_pct": "{:.1f}%".format} # Formats each percentage with one digit after the decimal point and adds a percent sign
     ))
     
-    # Create a new figure and axes so this chart stays separate from the others.
+    # Create a new figure and axes so this chart stays separate from the others
     fig, ax = plt.subplots(figsize=(9, 5))
  
-    # Draw the carrier bars on these axes and keep the chart's blue color.
+    # Draw the carrier bars on these axes and keep the chart's blue color
     sns.barplot(data=carrier_perf, x="on_time_pct", y="carrier", color="#3977a8", ax=ax)
     
     # Sets the chart title, the horizontal-axis label, and the vertical-axis label
@@ -226,10 +226,10 @@ def main() -> None:
         formatters={"avg_delay_days": "{:.2f}".format} # displays average delays with two digits after the decimal point
     ))
     
-    # Create a separate figure and axes for the warehouse chart.
+    # Create a separate figure and axes for the warehouse chart
     fig, ax = plt.subplots(figsize=(9, 5))
  
-    # Plot average delay by warehouse using the existing orange color.
+    # Plot average delay by warehouse using the existing orange color
     sns.barplot(data=warehouse_delay, x="avg_delay_days", y="warehouse", color="#d17a36", ax=ax)
     
     ax.set( # Is the chart’s axes object, saved earlier, and changes properties of that chart
@@ -286,7 +286,7 @@ def main() -> None:
     # Creating the chart
     fig, ax = plt.subplots(figsize=(9, 5))
 
-     # Plot freight share by category using the existing green color.
+     # Plot freight share by category using the existing green color
     sns.barplot(data=category_cost, x="freight_pct", y="product_category", color="#548b62", ax=ax)
     
     ax.set(
