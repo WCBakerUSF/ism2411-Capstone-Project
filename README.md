@@ -1,6 +1,6 @@
 # ISM2411 Capstone: Shipment Analysis - William Baker
 
-# Video Overview: 
+# Video Overview: https://youtu.be/wXW_3Tuz2GA
 
 
 # Repo Map
